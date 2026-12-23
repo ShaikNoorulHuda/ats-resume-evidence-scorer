@@ -1,0 +1,20 @@
+PRIYA NAIR
+Bristol, UK | priya.nair@example.com
+
+SUMMARY
+Business analyst moving into data, with strong stakeholder management and reporting skills.
+
+EXPERIENCE
+Business Analyst | Cobalt Consulting, Bristol | Jun 2021 - Present
+- Gathered requirements from stakeholders across finance and operations.
+- Produced Excel reporting packs and PowerPoint summaries for monthly reviews.
+- Supported a data warehouse migration project as the business representative.
+
+Operations Coordinator | Cobalt Consulting, Bristol | Sep 2019 - May 2021
+- Coordinated project schedules and maintained trackers.
+
+EDUCATION
+BA Business Management, University of Bristol, 2019
+
+SKILLS
+Excel, SQL, Power BI, Stakeholder Management, Communication, Agile
