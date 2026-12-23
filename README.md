@@ -50,6 +50,38 @@ These are deliberately **not** collapsed into a single number.
 
 ---
 
+## Architecture
+
+```mermaid
+flowchart LR
+    RS["Resumes<br/>PDF · DOCX · TXT"] --> P["Resume parser<br/>sections · roles · dates · skills"]
+    JD["Jobs dataset<br/>xlsx · csv"] --> M["Job resolver<br/>one resume = one job"]
+    P --> M
+    JD --> X["Requirement extractor<br/>required · preferred · noise"]
+    M --> E["Evidence matcher<br/>match ladder · 0–5 strength · embeddings"]
+    X --> E
+    E -.ambiguous only.-> O["Local LLM via Ollama"]
+    E --> S["Deterministic scorer<br/>4 separate scores"]
+    S --> RP["Reports<br/>Excel · HTML · CSV"]
+    style E fill:#0b5d63,color:#fff,stroke:#08454a
+```
+
+The LLM never sets the score: it only adjudicates borderline matches, and every point
+awarded traces back to a source line in the resume.
+
+## Tools and technology
+
+| Area | Technology |
+|---|---|
+| Language | Python 3 (single-module engine `ats_analyzer.py`) |
+| Document parsing | PyMuPDF (PDF), python-docx (Word) |
+| Semantic matching | sentence-transformers embeddings, rule- and taxonomy-based requirement extraction |
+| LLM (optional) | Local Ollama model, hardware-aware model choice, capped call budget |
+| Data and reports | pandas, numpy, openpyxl (Excel workbook), HTML and CSV reports |
+| Runs offline | No cloud APIs required |
+
+---
+
 ## Limitations (read this)
 
 - **There is no universal ATS algorithm.** Workday, Greenhouse, Taleo, iCIMS, SuccessFactors
